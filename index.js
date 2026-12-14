@@ -79,7 +79,7 @@ const TOOLS = [
     name: 'find_email',
     title: 'Find Employee Work Email Address',
     description:
-      "Find and verify a person's B2B work email address given their name (first_name + last_name or full_name) and company domain. Generates corporate email permutations and verifies them via MX, Microsoft 365, Gravatar, and live SMTP handshake. Uses your shared NoBounce credit pool (0 credits charged if not_found).",
+      'Find and verify a person\'s B2B work email address given their name (first_name + last_name or full_name) and company domain. Generates corporate email permutations and verifies them via MX, Microsoft 365, Gravatar, and live SMTP handshake. Uses your shared NoBounce credit pool (0 credits charged if not_found).',
     annotations: {
       title: 'Find Employee Work Email Address',
       readOnlyHint: true,
@@ -100,7 +100,7 @@ const TOOLS = [
         },
         full_name: {
           type: 'string',
-          description: "Optional full name if first_name and last_name are combined (e.g. 'Prathap Chandran')"
+          description: "Full name if first_name and last_name are not split (e.g. 'Prathap Chandran')"
         },
         domain: {
           type: 'string',
@@ -123,7 +123,7 @@ const TOOLS = [
     name: 'get_domain_intelligence',
     title: 'Get Domain & Email Infrastructure Intelligence',
     description:
-      "Inspect a company domain's email infrastructure: MX records, email provider (Google Workspace, Microsoft 365, Zoho Mail, Proofpoint, Mimecast, etc.), SPF/DMARC security policies, disposable/free flags, catch-all status, and deliverability grade.",
+      "Inspect a company domain's email infrastructure: MX records, email provider (Google Workspace, Microsoft 365, Zoho Mail, Proofpoint, Mimecast, etc.), SPF/DMARC security policies, disposable/free flags, catch-all status, and overall deliverability grade.",
     annotations: {
       title: 'Get Domain & Email Infrastructure Intelligence',
       readOnlyHint: true,
@@ -214,11 +214,11 @@ async function handleToolCall(name, args = {}) {
           'X-API-Key': key
         },
         body: JSON.stringify({
-          first_name: args.first_name || '',
-          last_name: args.last_name || '',
-          full_name: args.full_name || '',
-          domain: args.domain || '',
-          smtp_check: args.smtp_check !== false
+          first_name: args.first_name,
+          last_name: args.last_name,
+          full_name: args.full_name,
+          domain: args.domain,
+          smtp_check: args.smtp_check === undefined ? true : Boolean(args.smtp_check)
         })
       });
       const data = await resp.json();
@@ -236,8 +236,8 @@ async function handleToolCall(name, args = {}) {
           'X-API-Key': key
         },
         body: JSON.stringify({
-          domain: args.domain || '',
-          check_catch_all: args.check_catch_all !== false
+          domain: args.domain,
+          check_catch_all: args.check_catch_all === undefined ? true : Boolean(args.check_catch_all)
         })
       });
       const data = await resp.json();
@@ -300,7 +300,7 @@ rl.on('line', async (line) => {
       },
       serverInfo: {
         name: 'nobounce-mcp',
-        version: '1.1.0'
+        version: '1.0.1'
       }
     });
   }

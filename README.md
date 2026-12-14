@@ -22,8 +22,10 @@ Grab a free API key (100 free validations/month, no credit card required) at **[
 
 ## Tools Provided
 
-1. `validate_email` — Validate a single email address (`email`, optional `smtp_check`).
-2. `validate_emails_bulk` — Validate an array of up to 1,000 email addresses (`emails`, optional `smtp_check`).
+1. `find_email` — Find and verify a person's B2B work email address from their name and company domain (0 credits charged if `not_found`).
+2. `validate_email` — Validate a single email address (`email`, optional `smtp_check`).
+3. `validate_emails_bulk` — Validate an array of up to 1,000 email addresses (`emails`, optional `smtp_check`).
+4. `get_domain_intelligence` — Inspect a domain's MX records, email provider, SPF/DMARC policies, catch-all status, and deliverability grade.
 
 ## Quickstart (Claude Desktop / Cursor / Windsurf)
 
